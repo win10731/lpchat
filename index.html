@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LPChat • Login</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="./supabaseClient.js"></script>
+    <script defer src="./translations.js"></script>
+    <script defer src="./login.js"></script>
+  </head>
+  <body class="auth-wrapper center">
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+      <button class="lang-btn" data-lang="sq" onclick="setLanguage('sq')">SQ</button>
+    </div>
+    
+    <main class="auth-card card glass animate-in animate-slow">
+      <div class="col" style="gap:18px;">
+        <div class="col" style="gap:6px; align-items:center; text-align:center;">
+          <div style="font-weight:800; font-size:28px; letter-spacing:.2px;" data-translate="appTitle">LPChat</div>
+          <div class="hint" data-translate="appSubtitle">LPChat is made for LP students to chat with each other</div>
+        </div>
+
+        <div class="col">
+          <label class="label" for="email" data-translate="email">Email</label>
+          <input id="email" class="input" type="email" data-placeholder="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="col">
+          <label class="label" for="password" data-translate="password">Password</label>
+          <input id="password" class="input" type="password" data-placeholder="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <div class="row" style="justify-content:space-between; align-items:center;">
+          <button id="signIn" class="btn" type="button" data-translate="signIn">Sign in</button>
+          <button id="signUp" class="btn ghost" type="button" data-translate="createAccount">Create account</button>
+        </div>
+
+        <div id="authInfo" class="hint" style="display:none; color:#b3ffb3;">Info</div>
+        <div id="authError" class="hint" style="display:none; color:#ffb3b3;" data-translate="error">Error</div>
+      </div>
+    </main>
+
+    <div id="loading" style="position:fixed; inset:0; display:none; align-items:center; justify-content:center; background: rgba(0,0,0,0.55); backdrop-filter: blur(10px);">
+      <div class="card glass" style="padding:18px 22px; border-radius:14px; display:flex; align-items:center; gap:12px; animation: spinfade 520ms ease both;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.9">
+          <path d="M12 2v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 18v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M4.93 4.93l2.83 2.83" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16.24 16.24l2.83 2.83" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M2 12h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M18 12h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M4.93 19.07l2.83-2.83" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16.24 7.76l2.83-2.83" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div data-translate="loading">Loading…</div>
+      </div>
+    </div>
+  </body>
+</html>
+
+
